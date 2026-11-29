@@ -1,0 +1,9 @@
+Taruh screenshot atau hasil export PNG dari Figma di folder ini.
+Contoh penamaan agar mudah di-mention di Antigravity:
+- 01-jelajah.png
+- 02-detail.png
+- 03-acak.png
+- 04-favorit-modal.png
+- 05-usulkan.png
+- 06-profil.png
+- 07-admin.png

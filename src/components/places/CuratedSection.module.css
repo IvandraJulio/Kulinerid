@@ -1,0 +1,151 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.heading {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.card {
+  position: relative;
+  flex: 0 0 264px;
+  min-height: 172px;
+  padding: 18px;
+  border-radius: var(--radius-card);
+  color: var(--card-pastel-text);
+  overflow: hidden;
+  scroll-snap-align: start;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.cardMint {
+  background-color: var(--card-mint);
+}
+
+.cardCream {
+  background-color: var(--card-cream-yellow);
+}
+
+.cardSelected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.watermarkIcon {
+  position: absolute;
+  right: -12px;
+  bottom: 10px;
+  color: var(--card-pastel-text);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.countText {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.72;
+  margin-bottom: 8px;
+}
+
+.cardTitle {
+  display: flex;
+  flex-direction: column;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.titleRegular {
+  font-weight: 500;
+}
+
+.titleBold {
+  font-weight: 800;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.ctaButton:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.02);
+}
+
+.ctaButtonSelected {
+  background-color: var(--accent-text);
+  color: var(--accent);
+}
+
+.ctaButtonSelected:hover {
+  background-color: var(--accent-text);
+  color: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-x: visible;
+    gap: 16px;
+  }
+
+  .card {
+    flex: initial;
+    min-height: 184px;
+    padding: 20px;
+  }
+}

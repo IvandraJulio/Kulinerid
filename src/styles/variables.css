@@ -1,0 +1,36 @@
+:root {
+  /* Backgrounds & Surfaces (Dark Mode Figma) */
+  --bg-main: #121212;
+  --bg-surface: #1E1E1E;
+  --bg-surface-hover: #282828;
+  --border-subtle: #2E2E2E;
+
+  /* Brand & Accents (Electric Yellow) */
+  --accent: #EFE819;
+  --accent-hover: #DCD512;
+  --accent-text: #121212;
+
+  /* Curated Pastel Cards */
+  --card-mint: #D7EFE0;
+  --card-cream-yellow: #F3F4B8;
+  --card-pastel-text: #121212;
+
+  /* Typography Colors */
+  --text-primary: #FFFFFF;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+
+  /* Semantic Status */
+  --status-open: #22C55E;
+  --status-open-bg: rgba(34, 197, 94, 0.15);
+  --status-closed: #EF4444;
+  --status-closed-bg: rgba(239, 68, 68, 0.15);
+
+  /* Layout & Radii */
+  --radius-sm: 10px;
+  --radius-card: 20px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-floating: 0 10px 30px rgba(0, 0, 0, 0.45);
+}

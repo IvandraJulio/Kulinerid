@@ -1,0 +1,76 @@
+{
+  "id": "/",
+  "name": "KulinerID — Direktori Kuliner Indonesia",
+  "short_name": "KulinerID",
+  "description": "Temukan kuliner terbaik, spot nugas, dan hidden gem di Semarang, Bandung, dan Jakarta.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "orientation": "portrait-primary",
+  "lang": "id-ID",
+  "categories": ["food", "lifestyle", "navigation"],
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jelajah Kuliner",
+      "short_name": "Jelajah",
+      "description": "Cari tempat makan dan kafe favorit di kotamu",
+      "url": "/",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Acak Tempat Makan",
+      "short_name": "Acak",
+      "description": "Bingung makan apa? Biar KulinerID pilihkan",
+      "url": "/acak",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Favorit Offline",
+      "short_name": "Favorit",
+      "description": "Buka daftar kuliner tersimpan di perangkatmu",
+      "url": "/favorit",
+      "icons": [
+        {
+          "src": "/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

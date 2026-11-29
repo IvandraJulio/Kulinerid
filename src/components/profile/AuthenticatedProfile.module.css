@@ -1,0 +1,281 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.identityHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 2px;
+}
+
+.avatarCircle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.identityMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.adminBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.userEmail {
+  font-size: 14px;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.adminCard {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 22px;
+  border-radius: 24px;
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.adminWatermark {
+  position: absolute;
+  top: -38px;
+  right: -32px;
+  width: 148px;
+  height: 148px;
+  border-radius: var(--radius-pill);
+  border: 22px solid rgba(18, 18, 18, 0.08);
+  pointer-events: none;
+}
+
+.adminEyebrow {
+  position: relative;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(18, 18, 18, 0.72);
+}
+
+.adminTitle {
+  position: relative;
+  margin-bottom: 8px;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--accent-text);
+}
+
+.adminSubtitle {
+  position: relative;
+  max-width: 340px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(18, 18, 18, 0.78);
+}
+
+.adminCtaButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-main);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.adminCtaButton:hover {
+  opacity: 0.92;
+}
+
+.adminCtaButton:active {
+  transform: scale(0.98);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.statCard {
+  padding: 20px 18px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.statNumber {
+  margin-bottom: 6px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.statLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.settingsCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.2s ease;
+}
+
+.settingRow:last-child {
+  border-bottom: none;
+}
+
+.settingRowButton:hover:not(:disabled) {
+  background-color: var(--bg-surface-hover);
+}
+
+.settingLead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rowIconCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.logoutIconCircle {
+  background-color: var(--status-closed-bg);
+  color: var(--status-closed);
+}
+
+.rowLabel {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.logoutLabel {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--status-closed);
+}
+
+.rowChevron {
+  color: var(--text-secondary);
+}
+
+.selectWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.selectChevron {
+  position: absolute;
+  left: 12px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.citySelect {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 38px;
+  padding: 0 16px 0 32px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-hover);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.citySelect:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.citySelect:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.citySelect option {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    gap: 24px;
+  }
+
+  .adminCard {
+    padding: 28px 26px;
+  }
+}

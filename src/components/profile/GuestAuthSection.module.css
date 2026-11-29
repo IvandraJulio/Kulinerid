@@ -1,0 +1,252 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.welcomeCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: 24px;
+  background-color: var(--card-mint);
+  color: var(--card-pastel-text);
+}
+
+.avatarBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-main);
+  color: var(--accent);
+}
+
+.welcomeTitle {
+  margin-bottom: 8px;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--card-pastel-text);
+}
+
+.welcomeTitleBold {
+  font-weight: 800;
+}
+
+.welcomeSubtitle {
+  max-width: 300px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(18, 18, 18, 0.72);
+}
+
+.highlightList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.highlightPill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.65);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--card-pastel-text);
+}
+
+.highlightIcon {
+  flex-shrink: 0;
+  color: var(--card-pastel-text);
+}
+
+.authCard {
+  padding: 22px 20px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.tabBar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+}
+
+.tabButton {
+  height: 40px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tabButton:hover {
+  color: var(--text-primary);
+}
+
+.tabButtonActive {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+.tabButtonActive:hover {
+  color: var(--accent-text);
+}
+
+.formHeader {
+  margin-bottom: 18px;
+}
+
+.formTitle {
+  margin-bottom: 4px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.formSubtitle {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.errorAlert {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: var(--status-closed-bg);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--status-closed);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: var(--bg-surface-hover);
+}
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordInput {
+  padding-right: 48px;
+}
+
+.togglePasswordButton {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.togglePasswordButton:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-surface-hover);
+}
+
+.submitButton {
+  width: 100%;
+  height: 50px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 15px;
+  font-weight: 800;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.submitButton:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1.05fr;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .welcomeCard {
+    justify-content: center;
+    padding: 36px 28px;
+  }
+
+  .authCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 28px;
+  }
+}

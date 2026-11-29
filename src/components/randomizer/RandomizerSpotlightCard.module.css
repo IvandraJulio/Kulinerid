@@ -1,0 +1,208 @@
+@keyframes spotlightReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: var(--radius-card);
+  background-color: var(--card-mint);
+  color: var(--card-pastel-text);
+  animation: spotlightReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.imageFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.statusBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.statusOpen {
+  background-color: var(--status-open);
+  color: var(--accent-text);
+}
+
+.statusClosed {
+  background-color: color-mix(in srgb, var(--bg-main) 86%, transparent);
+  color: var(--text-primary);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: currentColor;
+}
+
+.statusClosed .statusDot {
+  background-color: var(--status-closed);
+}
+
+.bookmarkButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background-color: var(--text-primary);
+  color: var(--accent-text);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.bookmarkButton:hover {
+  transform: scale(1.06);
+  background-color: var(--accent);
+}
+
+.bookmarkButtonActive {
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 8px 8px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--card-pastel-text) 72%, transparent);
+}
+
+.placeName {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--card-pastel-text);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--card-pastel-text) 76%, transparent);
+}
+
+.metaIcon {
+  flex-shrink: 0;
+}
+
+.metaDot {
+  opacity: 0.6;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.pricePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-main);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.hoursPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--card-pastel-text) 10%, transparent);
+  color: var(--card-pastel-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ctaRow {
+  margin-top: 6px;
+}
+
+.detailButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(18, 18, 18, 0.14);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.detailButton:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 16px;
+  }
+
+  .body {
+    padding: 18px 10px 10px;
+  }
+
+  .placeName {
+    font-size: 30px;
+  }
+}

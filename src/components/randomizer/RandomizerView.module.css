@@ -1,0 +1,356 @@
+@keyframes spinSoft {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.heroHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.diceBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  margin-bottom: 4px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.titleLight {
+  font-weight: 400;
+}
+
+.titleBold {
+  font-weight: 800;
+}
+
+.subtitle {
+  max-width: 340px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.layoutGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.filterCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filterLabel {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chipScrollRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-hover);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.chip:hover {
+  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--text-secondary) 45%, transparent);
+}
+
+.chipActive {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+.chipActive:hover {
+  background-color: var(--text-primary);
+  color: var(--accent-text);
+}
+
+.resultColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rollingDim {
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+
+.actionStack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rollButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 54px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.rollButton:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.spinIcon {
+  animation: spinSoft 0.7s linear infinite;
+}
+
+.mapsButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 50px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.mapsButton:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--accent);
+}
+
+.matchCounter {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.stateCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 36px 22px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.emptyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-hover);
+  color: var(--accent);
+}
+
+.stateTitle {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.stateDesc {
+  max-width: 360px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.skeletonSpotlight {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.skeletonImage {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  background-color: var(--bg-surface-hover);
+}
+
+.skeletonBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 6px 8px;
+}
+
+.skeletonSmall,
+.skeletonTitle,
+.skeletonMeta,
+.skeletonBtn {
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-hover);
+}
+
+.skeletonSmall {
+  width: 120px;
+  height: 12px;
+}
+
+.skeletonTitle {
+  width: 72%;
+  height: 24px;
+}
+
+.skeletonMeta {
+  width: 58%;
+  height: 14px;
+}
+
+.skeletonBtn {
+  width: 148px;
+  height: 40px;
+  margin-top: 6px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  z-index: 75;
+  width: calc(100% - 32px);
+  max-width: 400px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-floating);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-top: 28px;
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 38px;
+  }
+
+  .filterCard {
+    padding: 22px;
+  }
+
+  .toast {
+    bottom: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layoutGrid {
+    display: grid;
+    grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    max-width: 980px;
+  }
+
+  .chipScrollRow {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}

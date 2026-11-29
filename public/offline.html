@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121212" />
+    <title>Sedang Offline — KulinerID</title>
+    <style>
+      :root {
+        --bg-main: #121212;
+        --bg-surface: #1e1e1e;
+        --bg-surface-hover: #282828;
+        --border-subtle: #2e2e2e;
+        --accent: #efe819;
+        --accent-hover: #dcd512;
+        --accent-text: #121212;
+        --text-primary: #ffffff;
+        --text-secondary: #9ca3af;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.5;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 420px;
+        padding: 32px 24px;
+        border-radius: 20px;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+
+      .brand {
+        display: inline-block;
+        margin-bottom: 20px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .brandAccent {
+        color: var(--accent);
+      }
+
+      .iconWrap {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 20px;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(239, 232, 25, 0.14);
+        color: var(--accent);
+      }
+
+      h1 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      p {
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+      }
+
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .primaryBtn,
+      .secondaryBtn {
+        width: 100%;
+        height: 46px;
+        border-radius: 9999px;
+        font-size: 14px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .primaryBtn {
+        background-color: var(--accent);
+        color: var(--accent-text);
+      }
+
+      .primaryBtn:hover {
+        background-color: var(--accent-hover);
+      }
+
+      .secondaryBtn {
+        background-color: transparent;
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .secondaryBtn:hover {
+        background-color: var(--bg-surface-hover);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="brand">Kuliner<span class="brandAccent">ID</span></div>
+      <div class="iconWrap" aria-hidden="true">
+        <svg
+          width="30"
+          height="30"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="2" y1="2" x2="22" y2="22"></line>
+          <path d="M8.5 16.5a5 5 0 0 1 7 0"></path>
+          <path d="M2 8.82a15 15 0 0 1 4.17-2.65"></path>
+          <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"></path>
+          <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"></path>
+          <path d="M5 13a10 10 0 0 1 5.24-2.76"></path>
+          <line x1="12" y1="20" x2="12.01" y2="20"></line>
+        </svg>
+      </div>
+      <h1>Koneksi Internet Terputus</h1>
+      <p>
+        Halaman ini belum tersimpan di perangkatmu. Kamu tetap bisa membuka daftar kuliner favorit
+        yang sudah disimpan saat offline.
+      </p>
+      <div class="actions">
+        <a href="/favorit" class="primaryBtn">Buka Favorit Tersimpan</a>
+        <button type="button" class="secondaryBtn" onclick="window.location.reload()">
+          Coba Muat Ulang
+        </button>
+      </div>
+    </main>
+  </body>
+</html>

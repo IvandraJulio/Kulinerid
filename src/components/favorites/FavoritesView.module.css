@@ -1,0 +1,317 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 20px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.titleLight {
+  font-weight: 400;
+}
+
+.titleBold {
+  font-weight: 800;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.statusBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.statusBannerOnline {
+  background-color: var(--status-open-bg);
+  border: 1px solid color-mix(in srgb, var(--status-open) 32%, transparent);
+  color: var(--status-open);
+}
+
+.statusBannerOffline {
+  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  color: var(--accent);
+}
+
+.statusBannerIcon {
+  flex-shrink: 0;
+}
+
+.cityTabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+}
+
+.cityTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cityTab:hover {
+  background-color: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.cityTabActive {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+.cityTabActive:hover {
+  background-color: var(--text-primary);
+  color: var(--accent-text);
+}
+
+.tabCount {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.72;
+}
+
+.listGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.guestCard,
+.emptyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 36px 22px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.guestIconBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  margin-bottom: 4px;
+}
+
+.emptyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-hover);
+  color: var(--accent);
+}
+
+.guestTitle,
+.emptyTitle {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.guestDesc,
+.emptyDesc {
+  max-width: 380px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.guestActions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 320px;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 800;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.primaryButton:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-hover);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.secondaryButton:hover {
+  border-color: var(--accent);
+}
+
+.skeletonList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.skeletonCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.skeletonThumb {
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  background-color: var(--bg-surface-hover);
+  flex-shrink: 0;
+}
+
+.skeletonLines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.skeletonShort,
+.skeletonWide,
+.skeletonMedium {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-hover);
+}
+
+.skeletonShort {
+  width: 36%;
+}
+
+.skeletonWide {
+  width: 78%;
+  height: 16px;
+}
+
+.skeletonMedium {
+  width: 55%;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  z-index: 75;
+  width: calc(100% - 32px);
+  max-width: 400px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-floating);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-top: 28px;
+    gap: 22px;
+  }
+
+  .title {
+    font-size: 38px;
+  }
+
+  .listGrid,
+  .skeletonList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .guestActions {
+    flex-direction: row;
+    justify-content: center;
+    max-width: none;
+  }
+
+  .toast {
+    bottom: 28px;
+  }
+}

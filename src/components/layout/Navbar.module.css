@@ -1,0 +1,163 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  background-color: var(--bg-main);
+  background-color: color-mix(in srgb, var(--bg-main) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 1200px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.brandGroup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.logoAccent {
+  color: var(--accent);
+}
+
+.desktopCitySwitcher {
+  display: none;
+}
+
+.desktopNav {
+  display: none;
+}
+
+.actionsGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mobileCitySwitcher {
+  display: block;
+}
+
+.profileButton {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .inner {
+    height: 72px;
+    padding: 0 24px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .desktopCitySwitcher {
+    display: block;
+  }
+
+  .mobileCitySwitcher {
+    display: none;
+  }
+
+  .desktopNav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .navLink {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .navLink:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-surface-hover);
+  }
+
+  .navLinkActive {
+    background-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  .navLinkActive:hover {
+    background-color: var(--accent-hover);
+    color: var(--accent-text);
+  }
+
+  .profileButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .profileButton:hover {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--text-muted);
+  }
+
+  .profileButtonActive {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  .profileButtonActive:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--accent-text);
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    padding: 0 32px;
+  }
+
+  .brandGroup {
+    gap: 20px;
+  }
+}
