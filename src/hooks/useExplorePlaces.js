@@ -1,9 +1,18 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { DEFAULT_CATEGORIES, buildPlacesQueryString } from '@/lib/places';
+import { DEFAULT_CATEGORIES } from '@/lib/places';
+import {
+  CITIES_TTL_MS,
+  CITY_PLACES_TTL_MS,
+  buildCityPlacesUrl,
+  fetchJsonWithCache,
+  filterPlacesLocally,
+  getClientCache,
+  setClientCache,
+} from '@/lib/client-cache';
 
-const SEARCH_DEBOUNCE_MS = 300;
+const SEARCH_DEBOUNCE_MS = 180;
 
 function countCuratedTags(places) {
   const counts = {};
@@ -25,7 +34,6 @@ export function useExplorePlaces({
 }) {
   const [cities, setCities] = useState(initialCities);
   const [cityBasePlaces, setCityBasePlaces] = useState(initialPlaces);
-  const [places, setPlaces] = useState(initialPlaces);
   const [searchInput, setSearchInput] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [selectedArea, setSelectedArea] = useState('');
@@ -37,8 +45,20 @@ export function useExplorePlaces({
   const [retryCounter, setRetryCounter] = useState(0);
 
   const prevCityRef = useRef(activeCitySlug);
-  const hasFetchedPlacesRef = useRef(false);
-  const hasFetchedBaseRef = useRef(false);
+
+  // Seed cache klien dari data SSR agar perpindahan kembali ke kota awal instan (0ms).
+  useEffect(() => {
+    if (initialCities.length > 0 && !getClientCache('/api/cities')) {
+      setClientCache('/api/cities', initialCities, CITIES_TTL_MS);
+    }
+
+    if (initialCitySlug && initialPlaces.length > 0) {
+      const initialUrl = buildCityPlacesUrl(initialCitySlug);
+      if (!getClientCache(initialUrl)) {
+        setClientCache(initialUrl, initialPlaces, CITY_PLACES_TTL_MS);
+      }
+    }
+  }, [initialCities, initialCitySlug, initialPlaces]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -60,115 +80,116 @@ export function useExplorePlaces({
       return undefined;
     }
 
-    const controller = new AbortController();
-    fetch('/api/cities', { signal: controller.signal })
-      .then((res) => res.json())
-      .then((payload) => {
-        if (payload?.ok && Array.isArray(payload.data)) {
-          setCities(payload.data);
+    let isCancelled = false;
+    fetchJsonWithCache('/api/cities', { ttlMs: CITIES_TTL_MS })
+      .then((data) => {
+        if (!isCancelled && Array.isArray(data)) {
+          setCities(data);
         }
       })
       .catch(() => {});
 
-    return () => controller.abort();
+    return () => {
+      isCancelled = true;
+    };
   }, [initialCities.length]);
 
+  // Ambil daftar tempat per kota dengan strategi SWR (cache dulu, revalidate di latar belakang).
   useEffect(() => {
     if (!isCityHydrated) {
       return undefined;
     }
 
-    if (
-      !hasFetchedBaseRef.current &&
+    let isCancelled = false;
+    const cityUrl = buildCityPlacesUrl(activeCitySlug);
+    const cached = retryCounter === 0 ? getClientCache(cityUrl) : null;
+
+    if (cached && Array.isArray(cached.data)) {
+      setCityBasePlaces(cached.data);
+      setErrorMessage('');
+      setIsLoading(false);
+
+      if (cached.isFresh) {
+        return undefined;
+      }
+    } else if (
+      retryCounter === 0 &&
       activeCitySlug === initialCitySlug &&
       initialPlaces.length > 0
     ) {
-      hasFetchedBaseRef.current = true;
+      setCityBasePlaces(initialPlaces);
+      setErrorMessage('');
+      setIsLoading(false);
       return undefined;
+    } else {
+      setIsLoading(true);
+      setErrorMessage('');
     }
 
-    hasFetchedBaseRef.current = true;
-    const controller = new AbortController();
-    fetch(`/api/places?city=${encodeURIComponent(activeCitySlug)}`, {
-      signal: controller.signal,
+    fetchJsonWithCache(cityUrl, {
+      ttlMs: CITY_PLACES_TTL_MS,
+      forceRefresh: retryCounter > 0 || Boolean(cached && !cached.isFresh),
     })
-      .then((res) => res.json())
-      .then((payload) => {
-        if (payload?.ok && Array.isArray(payload.data)) {
-          setCityBasePlaces(payload.data);
+      .then((data) => {
+        if (!isCancelled && Array.isArray(data)) {
+          setCityBasePlaces(data);
+          setErrorMessage('');
         }
       })
-      .catch(() => {});
+      .catch((error) => {
+        if (!isCancelled && !cached) {
+          setErrorMessage(error?.message || 'Gagal memuat daftar tempat kuliner.');
+        }
+      })
+      .finally(() => {
+        if (!isCancelled) {
+          setIsLoading(false);
+        }
+      });
 
-    return () => controller.abort();
-  }, [activeCitySlug, initialCitySlug, initialPlaces.length, isCityHydrated]);
+    return () => {
+      isCancelled = true;
+    };
+  }, [activeCitySlug, initialCitySlug, initialPlaces, isCityHydrated, retryCounter]);
 
+  // Prefetch kota aktif lain saat browser idle agar perpindahan kota terasa instan.
   useEffect(() => {
-    if (!isCityHydrated) {
+    if (!isCityHydrated || cities.length <= 1) {
       return undefined;
     }
 
-    const hasNoExtraFilter =
-      !selectedArea && !selectedCategory && !selectedMaxPrice && !debouncedQuery && !selectedTag;
+    const otherCitySlugs = cities
+      .map((city) => city.slug)
+      .filter((slug) => slug && slug !== activeCitySlug);
 
-    if (
-      !hasFetchedPlacesRef.current &&
-      hasNoExtraFilter &&
-      activeCitySlug === initialCitySlug &&
-      initialPlaces.length > 0 &&
-      retryCounter === 0
-    ) {
-      hasFetchedPlacesRef.current = true;
-      return undefined;
-    }
+    const timer = window.setTimeout(() => {
+      for (const slug of otherCitySlugs) {
+        const url = buildCityPlacesUrl(slug);
+        const cached = getClientCache(url);
+        if (!cached || !cached.isFresh) {
+          fetchJsonWithCache(url, { ttlMs: CITY_PLACES_TTL_MS }).catch(() => {});
+        }
+      }
+    }, 600);
 
-    hasFetchedPlacesRef.current = true;
-    const controller = new AbortController();
-    const queryString = buildPlacesQueryString({
-      city: activeCitySlug,
+    return () => window.clearTimeout(timer);
+  }, [activeCitySlug, cities, isCityHydrated]);
+
+  const places = useMemo(() => {
+    return filterPlacesLocally(cityBasePlaces, {
       area: selectedArea,
       category: selectedCategory,
       maxPrice: selectedMaxPrice,
       q: debouncedQuery,
       tag: selectedTag,
     });
-
-    async function loadFilteredPlaces() {
-      setIsLoading(true);
-      setErrorMessage('');
-      try {
-        const response = await fetch(`/api/places?${queryString}`, {
-          signal: controller.signal,
-        });
-        const payload = await response.json();
-        if (!response.ok || !payload?.ok) {
-          throw new Error(payload?.error || 'Terjadi kesalahan saat mengambil data.');
-        }
-        setPlaces(payload.data);
-      } catch (error) {
-        if (error.name !== 'AbortError') {
-          setErrorMessage(error.message || 'Gagal memuat daftar tempat kuliner.');
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    loadFilteredPlaces();
-    return () => controller.abort();
   }, [
-    activeCitySlug,
+    cityBasePlaces,
     selectedArea,
     selectedCategory,
     selectedMaxPrice,
     debouncedQuery,
     selectedTag,
-    isCityHydrated,
-    initialCitySlug,
-    initialPlaces.length,
-    retryCounter,
   ]);
 
   const currentCityInfo = useMemo(() => {

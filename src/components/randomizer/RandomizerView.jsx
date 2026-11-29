@@ -5,11 +5,32 @@ import { Dice4, RefreshCw, SearchX, Send } from 'lucide-react';
 import { useCity } from '@/context/CityContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import { DEFAULT_CITY_SLUG } from '@/lib/cities';
+import {
+  CITY_PLACES_TTL_MS,
+  buildCityPlacesUrl,
+  fetchJsonWithCache,
+  filterPlacesLocally,
+  getClientCache,
+} from '@/lib/client-cache';
 import { RANDOMIZER_BUDGET_OPTIONS } from '@/lib/submissions';
 import RandomizerSpotlightCard from '@/components/randomizer/RandomizerSpotlightCard';
 import styles from './RandomizerView.module.css';
 
 const NOTICE_TIMEOUT_MS = 3200;
+
+function pickRandomFromList(candidates, excludeId = '') {
+  if (!Array.isArray(candidates) || candidates.length === 0) {
+    return null;
+  }
+
+  const eligible =
+    candidates.length > 1 && excludeId
+      ? candidates.filter((item) => String(item.id) !== String(excludeId))
+      : candidates;
+
+  const pool = eligible.length > 0 ? eligible : candidates;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
 
 export default function RandomizerView({ initialCities = [] }) {
   const { activeCitySlug, cities: fallbackCities, isCityHydrated } = useCity();
@@ -20,15 +41,15 @@ export default function RandomizerView({ initialCities = [] }) {
   const [selectedCitySlug, setSelectedCitySlug] = useState(DEFAULT_CITY_SLUG);
   const [selectedArea, setSelectedArea] = useState('');
   const [selectedBudgetId, setSelectedBudgetId] = useState('any');
+  const [cityPlaces, setCityPlaces] = useState([]);
   const [currentPlace, setCurrentPlace] = useState(null);
-  const [totalMatches, setTotalMatches] = useState(0);
-  const [isRolling, setIsRolling] = useState(true);
+  const [isLoadingCity, setIsLoadingCity] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
   const [rollKey, setRollKey] = useState(0);
+  const [retryCounter, setRetryCounter] = useState(0);
   const [notice, setNotice] = useState('');
 
   const hasSyncedCityRef = useRef(false);
-  const abortRef = useRef(null);
 
   useEffect(() => {
     if (!isCityHydrated || hasSyncedCityRef.current) {
@@ -62,85 +83,77 @@ export default function RandomizerView({ initialCities = [] }) {
     );
   }, [selectedBudgetId]);
 
-  const fetchRandomRecommendation = useCallback(
-    async ({ city, area, maxPrice, excludeId = '' }) => {
-      if (abortRef.current) {
-        abortRef.current.abort();
-      }
-
-      const controller = new AbortController();
-      abortRef.current = controller;
-
-      setIsRolling(true);
-      setErrorMessage('');
-
-      try {
-        const params = new URLSearchParams();
-        if (city) {
-          params.set('city', city);
-        }
-        if (area) {
-          params.set('area', area);
-        }
-        if (maxPrice) {
-          params.set('maxPrice', maxPrice);
-        }
-        if (excludeId) {
-          params.set('excludeId', excludeId);
-        }
-
-        const response = await fetch(`/api/places/random?${params.toString()}`, {
-          method: 'GET',
-          cache: 'no-store',
-          signal: controller.signal,
-        });
-
-        const payload = await response.json();
-        if (!response.ok || !payload?.ok) {
-          throw new Error(payload?.error || 'Gagal mengacak tempat kuliner.');
-        }
-
-        const data = payload.data || {};
-        setCurrentPlace(data.place || null);
-        setTotalMatches(Number(data.totalMatches || 0));
-        setRollKey((prev) => prev + 1);
-      } catch (error) {
-        if (error?.name === 'AbortError') {
-          return;
-        }
-        setErrorMessage(error?.message || 'Terjadi kesalahan saat mengacak tempat.');
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsRolling(false);
-        }
-      }
-    },
-    []
-  );
-
+  // Ambil daftar tempat kota dengan client SWR cache agar "Acak Lagi" & ganti filter instan (0ms).
   useEffect(() => {
     if (!isCityHydrated) {
-      return;
+      return undefined;
     }
 
-    fetchRandomRecommendation({
-      city: selectedCitySlug,
+    let isCancelled = false;
+    const cityUrl = buildCityPlacesUrl(selectedCitySlug);
+    const cached = retryCounter === 0 ? getClientCache(cityUrl) : null;
+
+    if (cached && Array.isArray(cached.data)) {
+      setCityPlaces(cached.data);
+      setErrorMessage('');
+      setIsLoadingCity(false);
+
+      if (cached.isFresh) {
+        return undefined;
+      }
+    } else {
+      setIsLoadingCity(true);
+      setErrorMessage('');
+    }
+
+    fetchJsonWithCache(cityUrl, {
+      ttlMs: CITY_PLACES_TTL_MS,
+      forceRefresh: retryCounter > 0 || Boolean(cached && !cached.isFresh),
+    })
+      .then((data) => {
+        if (!isCancelled && Array.isArray(data)) {
+          setCityPlaces(data);
+          setErrorMessage('');
+        }
+      })
+      .catch((error) => {
+        if (!isCancelled && !cached) {
+          setErrorMessage(error?.message || 'Terjadi kesalahan saat mengacak tempat.');
+        }
+      })
+      .finally(() => {
+        if (!isCancelled) {
+          setIsLoadingCity(false);
+        }
+      });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [isCityHydrated, retryCounter, selectedCitySlug]);
+
+  const matchingPlaces = useMemo(() => {
+    return filterPlacesLocally(cityPlaces, {
       area: selectedArea,
       maxPrice: selectedBudget.maxPrice,
     });
+  }, [cityPlaces, selectedArea, selectedBudget.maxPrice]);
 
-    return () => {
-      if (abortRef.current) {
-        abortRef.current.abort();
-      }
-    };
-  }, [
-    isCityHydrated,
-    selectedCitySlug,
-    selectedArea,
-    selectedBudget.maxPrice,
-    fetchRandomRecommendation,
-  ]);
+  const rollFromMatches = useCallback(
+    (excludeId = '') => {
+      const picked = pickRandomFromList(matchingPlaces, excludeId);
+      setCurrentPlace(picked);
+      setRollKey((prev) => prev + 1);
+    },
+    [matchingPlaces]
+  );
+
+  useEffect(() => {
+    if (isLoadingCity) {
+      return;
+    }
+    rollFromMatches();
+  }, [isLoadingCity, rollFromMatches]);
 
   function handleSelectCity(citySlug) {
     if (citySlug === selectedCitySlug) {
@@ -151,12 +164,11 @@ export default function RandomizerView({ initialCities = [] }) {
   }
 
   function handleRollAgain() {
-    fetchRandomRecommendation({
-      city: selectedCitySlug,
-      area: selectedArea,
-      maxPrice: selectedBudget.maxPrice,
-      excludeId: currentPlace?.id || '',
-    });
+    if (errorMessage) {
+      setRetryCounter((prev) => prev + 1);
+      return;
+    }
+    rollFromMatches(currentPlace?.id || '');
   }
 
   function handleResetFilters() {
@@ -271,7 +283,7 @@ export default function RandomizerView({ initialCities = [] }) {
         </section>
 
         <section className={styles.resultColumn} aria-live="polite">
-          {isRolling && !currentPlace && (
+          {isLoadingCity && !currentPlace && (
             <div className={styles.skeletonSpotlight} aria-busy="true">
               <div className={styles.skeletonImage} />
               <div className={styles.skeletonBody}>
@@ -283,7 +295,7 @@ export default function RandomizerView({ initialCities = [] }) {
             </div>
           )}
 
-          {!isRolling && errorMessage && (
+          {!isLoadingCity && errorMessage && (
             <div className={styles.stateCard} role="alert">
               <p className={styles.stateTitle}>Gagal mengacak tempat</p>
               <p className={styles.stateDesc}>{errorMessage}</p>
@@ -298,7 +310,7 @@ export default function RandomizerView({ initialCities = [] }) {
             </div>
           )}
 
-          {!isRolling && !errorMessage && !currentPlace && (
+          {!isLoadingCity && !errorMessage && !currentPlace && (
             <div className={styles.stateCard}>
               <div className={styles.emptyIcon} aria-hidden="true">
                 <SearchX size={28} />
@@ -319,7 +331,7 @@ export default function RandomizerView({ initialCities = [] }) {
 
           {currentPlace && !errorMessage && (
             <>
-              <div className={isRolling ? styles.rollingDim : undefined}>
+              <div className={isLoadingCity ? styles.rollingDim : undefined}>
                 <RandomizerSpotlightCard
                   place={currentPlace}
                   rollKey={rollKey}
@@ -333,15 +345,15 @@ export default function RandomizerView({ initialCities = [] }) {
                   type="button"
                   className={styles.rollButton}
                   onClick={handleRollAgain}
-                  disabled={isRolling}
+                  disabled={isLoadingCity}
                 >
                   <Dice4
                     size={20}
                     strokeWidth={2.2}
-                    className={isRolling ? styles.spinIcon : undefined}
+                    className={isLoadingCity ? styles.spinIcon : undefined}
                     aria-hidden="true"
                   />
-                  <span>{isRolling ? 'Mengacak...' : 'Acak Lagi'}</span>
+                  <span>{isLoadingCity ? 'Memuat...' : 'Acak Lagi'}</span>
                 </button>
 
                 <a
@@ -355,7 +367,7 @@ export default function RandomizerView({ initialCities = [] }) {
                 </a>
 
                 <p className={styles.matchCounter}>
-                  {totalMatches} tempat cocok dengan pilihanmu
+                  {matchingPlaces.length} tempat cocok dengan pilihanmu
                 </p>
               </div>
             </>

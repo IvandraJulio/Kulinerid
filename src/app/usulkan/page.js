@@ -2,7 +2,7 @@ import { getActiveCities } from '@/lib/places-db';
 import { ACTIVE_CITIES } from '@/lib/cities';
 import SubmitPlaceForm from '@/components/submissions/SubmitPlaceForm';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export const metadata = {
   title: 'Usulkan Tempat — KulinerID',

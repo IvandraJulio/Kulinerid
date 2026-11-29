@@ -87,20 +87,6 @@ export function normalizePlaceRecord(row) {
   };
 }
 
-export function buildPlacesQueryString(filters) {
-  const params = new URLSearchParams();
-  const keys = ['city', 'area', 'category', 'maxPrice', 'q', 'tag'];
-
-  for (const key of keys) {
-    const value = filters?.[key];
-    if (value !== undefined && value !== null && String(value).trim() !== '') {
-      params.set(key, String(value).trim());
-    }
-  }
-
-  return params.toString();
-}
-
 export function getFacilityIconKey(facilityName) {
   const normalized = String(facilityName || '').toLowerCase();
 

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAdminUser } from '@/lib/auth';
+import { HTTP_CACHE_CONTROL, invalidateCatalogCache } from '@/lib/cache';
 import { getCityBySlug, getFilteredPlaces } from '@/lib/places-db';
 import { createPlaceRecord, getAllPlacesForAdmin } from '@/lib/admin-db';
 import { validatePlaceInput } from '@/lib/admin-places';
@@ -35,7 +36,10 @@ export async function GET(request) {
         city: searchParams.get('city'),
         q: searchParams.get('q'),
       });
-      return NextResponse.json({ ok: true, data: adminPlaces });
+      return NextResponse.json(
+        { ok: true, data: adminPlaces },
+        { headers: { 'Cache-Control': HTTP_CACHE_CONTROL.NO_STORE } }
+      );
     }
 
     const maxPriceResult = parseMaxPriceParam(searchParams.get('maxPrice'));
@@ -55,7 +59,10 @@ export async function GET(request) {
       tag: searchParams.get('tag'),
     });
 
-    return NextResponse.json({ ok: true, data: places });
+    return NextResponse.json(
+      { ok: true, data: places },
+      { headers: { 'Cache-Control': HTTP_CACHE_CONTROL.PLACES } }
+    );
   } catch (error) {
     console.error('[API GET /api/places]', error);
     return NextResponse.json(
@@ -107,6 +114,7 @@ export async function POST(request) {
     }
 
     const createdPlace = await createPlaceRecord(cityRecord, validation.sanitized);
+    invalidateCatalogCache(createdPlace.slug);
     return NextResponse.json({ ok: true, data: createdPlace }, { status: 201 });
   } catch (error) {
     console.error('[API POST /api/places]', error);

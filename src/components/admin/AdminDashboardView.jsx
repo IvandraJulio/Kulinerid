@@ -8,6 +8,7 @@ import PendingSubmissionsTab from '@/components/admin/PendingSubmissionsTab';
 import ManagePlacesTab from '@/components/admin/ManagePlacesTab';
 import PlaceFormModal from '@/components/admin/PlaceFormModal';
 import DeletePlaceModal from '@/components/admin/DeletePlaceModal';
+import { invalidateClientCatalogCache } from '@/lib/client-cache';
 import styles from './AdminDashboardView.module.css';
 
 const TABS = {
@@ -54,6 +55,8 @@ export default function AdminDashboardView({
   }
 
   function handlePlaceSaved(savedPlace, wasEditing) {
+    invalidateClientCatalogCache();
+
     if (wasEditing) {
       setPlaces((prev) =>
         prev.map((item) => (item.id === savedPlace.id ? savedPlace : item))
@@ -80,6 +83,7 @@ export default function AdminDashboardView({
         return;
       }
 
+      invalidateClientCatalogCache();
       setPlaces((prev) => prev.filter((item) => item.id !== place.id));
       setDeletingPlace(null);
       showNotice(`"${place.name}" berhasil dihapus dari direktori.`);
@@ -113,6 +117,7 @@ export default function AdminDashboardView({
 
       const createdPlace = payload.data?.createdPlace;
       if (action === 'approve' && createdPlace) {
+        invalidateClientCatalogCache();
         setPlaces((prev) => [createdPlace, ...prev]);
         showNotice(
           `"${submission.place_name}" disetujui dan ditambahkan ke direktori.`

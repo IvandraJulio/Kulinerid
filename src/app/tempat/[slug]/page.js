@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { getPlaceBySlug } from '@/lib/places-db';
 import PlaceDetailView from '@/components/places/PlaceDetailView';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 180;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

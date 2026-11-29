@@ -1,10 +1,17 @@
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const STATIC_CACHE = `kulinerid-static-${CACHE_VERSION}`;
 const PAGES_CACHE = `kulinerid-pages-${CACHE_VERSION}`;
-const API_CACHE = `kulinerid-api-${CACHE_VERSION}`;
+const CATALOG_API_CACHE = `kulinerid-catalog-api-${CACHE_VERSION}`;
+const USER_API_CACHE = `kulinerid-user-api-${CACHE_VERSION}`;
 const IMAGES_CACHE = `kulinerid-images-${CACHE_VERSION}`;
 
-const ACTIVE_CACHES = [STATIC_CACHE, PAGES_CACHE, API_CACHE, IMAGES_CACHE];
+const ACTIVE_CACHES = [
+  STATIC_CACHE,
+  PAGES_CACHE,
+  CATALOG_API_CACHE,
+  USER_API_CACHE,
+  IMAGES_CACHE,
+];
 const MAX_IMAGE_CACHE_ENTRIES = 60;
 
 const PRECACHE_STATIC_ASSETS = [
@@ -26,14 +33,16 @@ function isCacheableStaticAsset(url) {
   );
 }
 
-function isCacheableApiRequest(url) {
-  if (url.pathname === '/api/cities' || url.pathname === '/api/favorites') {
+function isPublicCatalogApiRequest(url) {
+  if (url.pathname === '/api/cities') {
     return true;
   }
 
-  // Jangan cache /api/places/random agar hasil acak selalu segar saat online.
   if (url.pathname === '/api/places' || url.pathname.startsWith('/api/places/')) {
-    return url.pathname !== '/api/places/random';
+    if (url.pathname === '/api/places/random') {
+      return false;
+    }
+    return url.searchParams.get('includeUnpublished') !== 'true';
   }
 
   return false;
@@ -44,6 +53,19 @@ function isDevHotReloadRequest(url) {
     url.pathname.includes('webpack-hmr') ||
     url.pathname.includes('hot-update') ||
     url.pathname.startsWith('/__nextjs')
+  );
+}
+
+function buildOfflineJsonResponse() {
+  return new Response(
+    JSON.stringify({
+      ok: false,
+      error: 'Koneksi terputus. Periksa jaringan internetmu lalu coba lagi.',
+    }),
+    {
+      status: 503,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    }
   );
 }
 
@@ -77,8 +99,34 @@ async function handleCacheFirst(request, cacheName) {
   return networkResponse;
 }
 
-async function handleApiNetworkFirst(request) {
-  const cache = await caches.open(API_CACHE);
+// Stale-While-Revalidate untuk API katalog publik agar respons instan tanpa menunggu round-trip DB.
+async function handleCatalogApiSwr(request) {
+  const cache = await caches.open(CATALOG_API_CACHE);
+  const cachedResponse = await cache.match(request);
+
+  const networkPromise = fetch(request)
+    .then((networkResponse) => {
+      if (networkResponse && networkResponse.ok) {
+        cache.put(request, networkResponse.clone());
+      }
+      return networkResponse;
+    })
+    .catch(() => null);
+
+  if (cachedResponse) {
+    return cachedResponse;
+  }
+
+  const freshResponse = await networkPromise;
+  if (freshResponse) {
+    return freshResponse;
+  }
+
+  return buildOfflineJsonResponse();
+}
+
+async function handleUserApiNetworkFirst(request) {
+  const cache = await caches.open(USER_API_CACHE);
 
   try {
     const networkResponse = await fetch(request);
@@ -92,16 +140,7 @@ async function handleApiNetworkFirst(request) {
       return cachedResponse;
     }
 
-    return new Response(
-      JSON.stringify({
-        ok: false,
-        error: 'Koneksi terputus. Periksa jaringan internetmu lalu coba lagi.',
-      }),
-      {
-        status: 503,
-        headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      }
-    );
+    return buildOfflineJsonResponse();
   }
 }
 
@@ -136,7 +175,6 @@ async function handleNavigationRequest(request, url) {
 
   try {
     const networkResponse = await fetch(request);
-    // Hindari menyimpan halaman admin terproteksi di cache perangkat.
     if (networkResponse && networkResponse.ok && !url.pathname.startsWith('/admin')) {
       cache.put(request, networkResponse.clone());
     }
@@ -170,7 +208,6 @@ self.addEventListener('install', (event) => {
       const staticCache = await caches.open(STATIC_CACHE);
       await staticCache.addAll(PRECACHE_STATIC_ASSETS);
 
-      // Hangatkan halaman utama & favorit secara opsional agar langsung siap offline.
       const pagesCache = await caches.open(PAGES_CACHE);
       await Promise.allSettled(
         WARM_APP_ROUTES.map(async (route) => {
@@ -212,9 +249,12 @@ self.addEventListener('message', (event) => {
   }
 
   if (event.data.type === 'CLEAR_USER_CACHE') {
-    event.waitUntil(
-      caches.open(API_CACHE).then((cache) => cache.delete('/api/favorites'))
-    );
+    event.waitUntil(caches.delete(USER_API_CACHE));
+    return;
+  }
+
+  if (event.data.type === 'CLEAR_CATALOG_CACHE') {
+    event.waitUntil(caches.delete(CATALOG_API_CACHE));
   }
 });
 
@@ -242,8 +282,13 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (isSameOrigin && url.pathname.startsWith('/api/')) {
-    if (isCacheableApiRequest(url)) {
-      event.respondWith(handleApiNetworkFirst(request));
+    if (isPublicCatalogApiRequest(url)) {
+      event.respondWith(handleCatalogApiSwr(request));
+      return;
+    }
+
+    if (url.pathname === '/api/favorites') {
+      event.respondWith(handleUserApiNetworkFirst(request));
     }
     return;
   }

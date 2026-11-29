@@ -2,7 +2,7 @@ import { DEFAULT_CITY_SLUG } from '@/lib/cities';
 import { getActiveCities, getFilteredPlaces } from '@/lib/places-db';
 import ExploreView from '@/components/places/ExploreView';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export default async function HomePage() {
   let initialCities = [];

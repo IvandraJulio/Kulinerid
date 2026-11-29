@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAdminUser } from '@/lib/auth';
+import { invalidateCatalogCache } from '@/lib/cache';
 import { getSubmissionById, moderateSubmissionRecord } from '@/lib/admin-db';
 import { isValidUuid } from '@/lib/admin-places';
 
@@ -71,6 +72,9 @@ export async function PATCH(request, { params }) {
     }
 
     const result = await moderateSubmissionRecord(existingSubmission, nextStatus);
+    if (nextStatus === 'approved') {
+      invalidateCatalogCache(result?.createdPlace?.slug);
+    }
     return NextResponse.json({ ok: true, data: result });
   } catch (error) {
     console.error('[API PATCH /api/submissions/[id]]', error);

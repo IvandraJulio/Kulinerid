@@ -2,7 +2,7 @@ import { getActiveCities } from '@/lib/places-db';
 import { ACTIVE_CITIES } from '@/lib/cities';
 import RandomizerView from '@/components/randomizer/RandomizerView';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export const metadata = {
   title: 'Acak Tempat Makan — KulinerID',

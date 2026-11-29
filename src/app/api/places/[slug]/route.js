@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAdminUser } from '@/lib/auth';
+import { HTTP_CACHE_CONTROL, invalidateCatalogCache } from '@/lib/cache';
 import { getCityBySlug, getPlaceBySlug } from '@/lib/places-db';
 import {
   deletePlaceBySlug,
@@ -50,7 +51,10 @@ export async function GET(_request, { params }) {
       );
     }
 
-    return NextResponse.json({ ok: true, data: place });
+    return NextResponse.json(
+      { ok: true, data: place },
+      { headers: { 'Cache-Control': HTTP_CACHE_CONTROL.PLACE_DETAIL } }
+    );
   } catch (error) {
     console.error('[API GET /api/places/[slug]]', error);
     return NextResponse.json(
@@ -115,6 +119,7 @@ export async function PATCH(request, { params }) {
       cityRecord,
       validation.sanitized
     );
+    invalidateCatalogCache([slug, updatedPlace.slug]);
 
     return NextResponse.json({ ok: true, data: updatedPlace });
   } catch (error) {
@@ -144,6 +149,8 @@ export async function DELETE(_request, { params }) {
         { status: 404 }
       );
     }
+
+    invalidateCatalogCache(deletedPlace.slug || slug);
 
     return NextResponse.json({ ok: true, data: deletedPlace });
   } catch (error) {
